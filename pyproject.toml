@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alumina-export"
+version = "0.1.0"
+description = "Process Al-O material data, compute SOAP descriptors, train NMR models, and visualize alumina phases."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["mp-api>=0.47.2,<0.48"]
+
+[project.optional-dependencies]
+soap = ["ase>=3.22", "dscribe>=2.1.2,<3", "numpy"]
+ml = ["numpy", "pandas>=2", "scikit-learn>=1.4,<2", "joblib>=1.3", "matplotlib>=3.8", "lightgbm>=4"]
+xgboost = ["xgboost>=2.1.4"]
+phase = ["pyvista>=0.45,<1", "imageio>=2.34,<3"]
+
+[project.scripts]
+alumina-export = "alumina_export.cli:main"
+alumina-efg = "alumina_export.vasp:efg_main"
+alumina-nmr = "alumina_export.vasp:nmr_main"
+alumina-soap = "alumina_export.soap:main"
+alumina-ml = "alumina_export.ml:main"
+alumina-phase = "alumina_export.phase:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
